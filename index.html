@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسجيل الدخول</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a1520;--on:#f3e3c3;--paper:#f1e0b8;--ink:#2d2233;--wax:#8e1b22;--line:#b08d57;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0b12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d0b12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--on);font-family:Amiri,serif}
+main{max-width:34rem;margin:auto;padding:1.5rem 1rem 3rem;text-align:center}
+h1{font-family:"Aref Ruqaa",serif;font-size:2.6rem;margin:.2rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:1rem 0}
+nav button{width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid var(--line);background:none;color:var(--on);font:1rem Amiri,serif;cursor:pointer}
+nav button[aria-current="true"]{background:var(--wax)}
+nav button:disabled{opacity:.3;cursor:default}
+#env{background:var(--paper);color:var(--ink);border:6px double var(--line);min-height:14rem;padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem}
+#seal{width:6rem;height:6rem;border-radius:47% 53% 50% 50%;border:4px double #d9a0a0;background:var(--wax);color:#fbe9d0;font:2rem "Aref Ruqaa",serif;cursor:pointer}
+#letter{background:var(--paper) repeating-linear-gradient(transparent 0 2.29rem,#b08d5733 2.29rem 2.35rem);color:var(--ink);text-align:right;padding:1.5rem 1.3rem;border:6px double var(--line);font-size:1.25rem;line-height:2.35rem}
+#letter h2{font-family:"Aref Ruqaa",serif;margin:0 0 .5rem;color:var(--wax)}
+#letter p{margin:0 0 .8rem}
+.en{direction:ltr;text-align:left;font-style:italic}
+.sign{text-align:left;font-family:"Aref Ruqaa",serif;font-size:1.5rem}
+a{color:var(--wax);font-weight:700}
+button:focus-visible,a:focus-visible{outline:3px solid #e8b84b;outline-offset:3px}
+[hidden]{display:none!important}
+#pw,#go{font:1.2rem Amiri,serif;padding:.5rem .8rem;border-radius:.5rem;border:1px solid var(--line)}
+#pw{width:11rem;text-align:center;background:var(--paper);color:var(--ink)}
+#go{background:var(--wax);color:#fbe9d0;cursor:pointer}
+.fly{position:fixed;bottom:-3rem;pointer-events:none;animation:up linear both}
+@keyframes up{to{transform:translate(var(--x),-115vh) rotate(20deg);opacity:.3}}
+#open{font:1.3rem Amiri,serif;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid var(--line);background:var(--wax);color:#fbe9d0;cursor:pointer}
+body.work{background:#f4f6f8;color:#1f2937;font-family:system-ui,sans-serif}
+body.work #gate{background:#fff;border:1px solid #d1d5db;border-radius:8px;padding:2rem 1rem;margin-top:3rem}
+body.work #pw,body.work #go{font:1rem system-ui,sans-serif;border:1px solid #cbd5e1;background:#fff;color:#1f2937}
+body.work #go{background:#1d4ed8;color:#fff}
+</style>
+</head>
+<body class="work">
+<main>
+<div id="gate"><h3>تسجيل الدخول</h3><input id="pw" type="password" inputmode="numeric" autocomplete="off" aria-label="كلمة السر" placeholder="كلمة السر"> <button id="go">دخول</button><p id="err" role="status"></p></div>
+<div id="intro" hidden><p style="font-size:3rem;margin:3rem 0 0">💌</p><h2 id="to"></h2><p>الجوابات دي ليكي إنتي وبس</p><button id="open">افتحي الجواب</button></div>
+<div id="app" hidden>
+<h1></h1>
+<p>كل يوم جواب، لحد آخر ليلة في السنة</p>
+<nav id="days" aria-label="أيام الجوابات"></nav>
+<div id="env"><p id="msg"></p><button id="seal" aria-label="افتحي الجواب">ي</button></div>
+<article id="letter" hidden></article>
+</div>
+</main>
+<script>
+const C={s:"DtRoSmJRPHv0pdsb1OxcaA==",i:"1G1JdcYh1NnIs7Xc",d:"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"};
+const u=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+function fly(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ for(let n=0;n<34;n++){
+  const e=document.createElement("span");e.className="fly";e.setAttribute("aria-hidden","true");
+  e.textContent=["❤️","💕","🦋","🦋","💖"][n%5];
+  e.style.cssText="left:"+Math.random()*92+"vw;font-size:"+(1+Math.random()*1.4)+"rem;animation-delay:"+Math.random()*1.5+"s;animation-duration:"+(3+Math.random()*3)+"s;--x:"+(Math.random()*30-15)+"vw";
+  e.onanimationend=()=>e.remove();document.body.append(e);
+ }
+}
+function start(L){
+const now=new Date(), end=new Date(2027,0,1);
+const today=now>=end?31:(now.getFullYear()==2026&&now.getMonth()==11?now.getDate():0);
+const $=id=>document.getElementById(id);
+let cur;
+function pick(i){
+  cur=i;
+  [...$("days").children].forEach((b,j)=>b.setAttribute("aria-current",j==i));
+  $("letter").hidden=true;$("env").hidden=false;
+  $("msg").textContent="جواب يوم "+L[i][0]+" ديسمبر وصل، اضغطي على الختم";
+}
+L.forEach((l,i)=>{
+  const b=document.createElement("button");
+  b.textContent=l[0];b.disabled=l[0]>today;b.onclick=()=>pick(i);
+  $("days").append(b);
+});
+$("seal").onclick=()=>{
+  const [d,t,ps,en,s,song,singer]=L[cur];
+  $("letter").innerHTML=`<h2>${t}</h2>${ps.map(p=>`<p>${p}</p>`).join("")}<p class="en" dir="ltr">${en}</p><p class="sign">${s}</p><p>أغنية الليلة: <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(song+" "+singer)}">${song}، ${singer}</a></p>`;
+  $("env").hidden=true;$("letter").hidden=false;fly();
+};
+const open=L.filter(l=>l[0]<=today).length;
+if(open)pick(open-1);else{$("msg").textContent="أول جواب هيوصل يوم ٢١ ديسمبر";$("seal").hidden=true}
+}
+async function unlock(){
+ const er=document.getElementById("err");er.textContent="جارٍ التحقق...";
+ try{
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("pw").value.trim()),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(C.s),iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:u(C.i)},key,u(C.d))));
+  document.getElementById("gate").hidden=true;document.getElementById("intro").hidden=false;
+  document.body.className="";document.title="جوابات بطوطك";
+  document.getElementById("to").textContent=o.to;
+  document.querySelector("h1").textContent=o.to;start(o.L);
+ }catch(x){er.textContent="كلمة السر غير صحيحة"}
+}
+document.getElementById("go").onclick=unlock;
+document.getElementById("open").onclick=()=>{document.getElementById("intro").hidden=true;document.getElementById("app").hidden=false;fly()};
+document.getElementById("pw").onkeydown=e=>{if(e.key==="Enter")unlock()};
+</script>
+</body>
+</html>
